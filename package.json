@@ -60,7 +60,7 @@
   "dependencies": {
     "@antfu/install-pkg": "^2.1.0",
     "@clack/prompts": "^1.8.1",
-    "@stylistic/eslint-plugin": "^5.10.0",
+    "@stylistic/eslint-plugin": "^6.0.1",
     "@typescript-eslint/eslint-plugin": "^8.72.1",
     "@typescript-eslint/parser": "^8.72.1",
     "eslint-flat-config-utils": "^3.2.0",

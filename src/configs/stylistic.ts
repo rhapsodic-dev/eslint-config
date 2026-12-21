@@ -59,11 +59,12 @@ export async function stylistic(options: StylisticOptions = {}): Promise<TypedFl
         ...config.rules,
 
         'style/array-bracket-newline': ['error', 'consistent'],
+        'style/array-bracket-spacing': ['error', 'never'],
         'style/array-element-newline': ['error', 'consistent'],
         'style/function-call-argument-newline': ['error', 'consistent'],
         'style/function-call-spacing': ['error', 'never'],
         'style/function-paren-newline': ['error', 'multiline'],
-        'style/exp-list-style': ['error', {
+        'style/list-style': ['error', {
           overrides: {
             '()': 'off',
             '[]': 'off',
@@ -74,7 +75,7 @@ export async function stylistic(options: StylisticOptions = {}): Promise<TypedFl
                 maxItems: 1,
                 spacing: 'always',
               },
-              multiline: {
+              multiLine: {
                 minItems: 2,
               },
             },
@@ -121,6 +122,7 @@ export async function stylistic(options: StylisticOptions = {}): Promise<TypedFl
             consistent: true,
           },
         }],
+        'style/object-curly-spacing': ['error', 'always'],
         'style/object-property-newline': ['error', {
           allowAllPropertiesOnSameLine: true,
         }],

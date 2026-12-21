@@ -44,7 +44,7 @@ export async function typescript(options: OptionsFiles & OptionsComponentExts & 
   function makeParser(filesArray: string[], ignores?: string[]): TypedFlatConfigItem {
     return {
       files: filesArray,
-      ...ignores && { ignores },
+      ...(ignores && { ignores }),
       languageOptions: {
         parser: parserTs,
         parserOptions: {

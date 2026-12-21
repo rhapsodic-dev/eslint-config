@@ -50,7 +50,7 @@ export async function vue(options: OptionsVue & OptionsHasTypeScript & OptionsOv
     interopDefault(import('eslint-plugin-vue')),
     interopDefault(import('vue-eslint-parser')),
     interopDefault(import('eslint-processor-vue-blocks')),
-    ...a11y ? [interopDefault(import('eslint-plugin-vuejs-accessibility'))] : [],
+    ...(a11y ? [interopDefault(import('eslint-plugin-vuejs-accessibility'))] : []),
   ] as const);
 
   return [
@@ -79,7 +79,7 @@ export async function vue(options: OptionsVue & OptionsHasTypeScript & OptionsOv
       name: 'rhapsodic/vue/setup',
       plugins: {
         vue: pluginVue,
-        ...a11y && { 'vue-a11y': pluginVueA11y },
+        ...(a11y && { 'vue-a11y': pluginVueA11y }),
       },
     },
     {
@@ -111,7 +111,7 @@ export async function vue(options: OptionsVue & OptionsHasTypeScript & OptionsOv
             }),
           ]),
       rules: {
-        ...pluginVue.configs['flat/essential'].map((c) => c.rules).reduce((accumulator, c) => ({ ...accumulator, ...c }), {}) as any,
+        ...(pluginVue.configs['flat/essential'].map((c) => c.rules).reduce((accumulator, c) => ({ ...accumulator, ...c }), {}) as any),
 
         'vue/block-lang': ['error', {
           script: {
@@ -176,7 +176,7 @@ export async function vue(options: OptionsVue & OptionsHasTypeScript & OptionsOv
         'vue/require-default-prop': 'off',
         'vue/return-in-computed-property': 'off',
 
-        ...stylistic && {
+        ...(stylistic && {
           'style/max-len': 'off',
 
           'vue/array-bracket-newline': ['error', 'consistent'],
@@ -370,9 +370,9 @@ export async function vue(options: OptionsVue & OptionsHasTypeScript & OptionsOv
             overrides: {},
           }],
           'vue/template-curly-spacing': 'error',
-        },
+        }),
 
-        ...a11y && {
+        ...(a11y && {
           'vue-a11y/alt-text': ['error', {
             elements: [
               'img',
@@ -417,7 +417,7 @@ export async function vue(options: OptionsVue & OptionsHasTypeScript & OptionsOv
           'vue-a11y/no-static-element-interactions': 'error',
           'vue-a11y/role-has-required-aria-props': 'error',
           'vue-a11y/tabindex-no-positive': 'error',
-        },
+        }),
 
         ...overrides,
       },

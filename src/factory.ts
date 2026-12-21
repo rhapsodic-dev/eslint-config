@@ -137,7 +137,7 @@ export function rhapsodic(
   composer = composer
     .append(
       ...configs,
-      ...userConfigs as any,
+      ...(userConfigs as any),
     );
 
   return composer;
@@ -163,6 +163,6 @@ export function getOverrides<K extends keyof OptionsConfig>(
   const sub = resolveSubOptions(options, key);
   return {
     ...(options.overrides as any)?.[key],
-    ...('overrides' in sub) && sub.overrides,
+    ...(('overrides' in sub) && sub.overrides),
   };
 }
